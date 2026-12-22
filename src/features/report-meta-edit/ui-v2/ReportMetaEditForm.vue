@@ -230,36 +230,45 @@ onBeforeUnmount(() => {
               @blur="touchedFields[field.key] = true"
             />
           </div>
-          <div class="ReportMetaEditForm-SignatoriesHeader">
-            <h3 class="u-typo-subtitle-l">
-              {{ t('ui.reportBuilderSections.responsiblePeople') }}
-            </h3>
-            <!-- Без имени налогоплательщика отмечать нечего; уже отмеченную галочку снять можно всегда. -->
-            <CheckboxBase
-              class="ReportMetaEditForm-SameAsTaxpayer"
-              :model-value="isSameAsTaxpayer"
-              :disabled="!isSameAsTaxpayer && !formData.header.taxpayer.trim()"
-              @update:model-value="handleSameAsTaxpayer"
-            >
-              {{ t('ui.reportBuilderMetaFields.responsiblePeople.sameAsTaxpayer') }}
-            </CheckboxBase>
-          </div>
           <div class="ReportMetaEditForm_Fieldset ReportMetaEditForm_Fieldset_footer">
-            <component
-              v-for="field in FOOTER_META_FIELDS"
-              :key="field.key"
-              :is="field.isDigit ? FieldDigit : FieldBase"
-              :name="field.key"
-              :label="t(field.labelKey)"
-              :placeholder="t(field.placeholderKey)"
-              :hint="t(field.hintKey) || undefined"
-              :modelValue="formData.footer[field.key]"
-              :warning="Boolean(footerFieldWarning(field.key))"
-              :warning-message="footerFieldWarning(field.key)"
-              :disabled="isSameAsTaxpayer"
-              @update:modelValue="setFooterValue(field.key, $event ?? '')"
-              @blur="touchedFooterFields[field.key] = true"
-            />
+            <div class="ReportMetaEditForm-SignatoriesHeader">
+              <h3 class="u-typo-subtitle-l">
+                {{ t('ui.reportBuilderSections.responsiblePeople') }}
+              </h3>
+              <!-- Без имени налогоплательщика отмечать нечего; уже отмеченную галочку снять можно всегда. -->
+              <CheckboxBase
+                class="ReportMetaEditForm-SameAsTaxpayer u-typo-label-s"
+                :model-value="isSameAsTaxpayer"
+                :disabled="!isSameAsTaxpayer && !formData.header.taxpayer.trim()"
+                @update:model-value="handleSameAsTaxpayer"
+              >
+                {{ t('ui.reportBuilderMetaFields.responsiblePeople.sameAsTaxpayer') }}
+              </CheckboxBase>
+            </div>
+
+            <Transition name="report-meta-collapse">
+              <div v-show="!isSameAsTaxpayer" class="ReportMetaEditForm-Collapse ReportMetaEditForm-Signatories">
+                <div class="ReportMetaEditForm-Content">
+                  <div class="ReportMetaEditForm-SignatoryFields">
+                    <component
+                      v-for="field in FOOTER_META_FIELDS"
+                      :key="field.key"
+                      :is="field.isDigit ? FieldDigit : FieldBase"
+                      :name="field.key"
+                      :label="t(field.labelKey)"
+                      :placeholder="t(field.placeholderKey)"
+                      :hint="t(field.hintKey) || undefined"
+                      :modelValue="formData.footer[field.key]"
+                      :warning="Boolean(footerFieldWarning(field.key))"
+                      :warning-message="footerFieldWarning(field.key)"
+                      :disabled="isSameAsTaxpayer"
+                      @update:modelValue="setFooterValue(field.key, $event ?? '')"
+                      @blur="touchedFooterFields[field.key] = true"
+                    />
+                  </div>
+                </div>
+              </div>
+            </Transition>
           </div>
         </div>
       </div>
@@ -284,16 +293,30 @@ onBeforeUnmount(() => {
 }
 
 .ReportMetaEditForm_Fieldset_footer {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 24px 0 0;
+  gap: 0;
+}
+
+.ReportMetaEditForm-Signatories {
+  grid-column: span 2;
+  align-self: start;
+}
+
+.ReportMetaEditForm-SignatoryFields {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
 }
 
 .ReportMetaEditForm-SignatoriesHeader {
   display: flex;
+  flex-direction: column;
   // Заголовок слева, галочка справа на одной линии; на узком экране галочка переносится под заголовок.
-  align-items: center;
+  align-items: start;
   flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 24px 0 16px;
+  gap: 8px;
+  padding-block: 5px;
   justify-content: space-between;
 
   h3 {
@@ -301,10 +324,15 @@ onBeforeUnmount(() => {
   }
 }
 
-// Зона нажатия не меньше 44px по высоте (удобно пальцем); нажимается и подпись — CheckboxBase это <label>.
+.ReportMetaEditForm-SignatoriesPlace {
+  display: flex;
+  padding: 24px 0 16px;
+}
+
+// Зона нажатия не меньше 41px по высоте (удобно пальцем); нажимается и подпись — CheckboxBase это <label>.
 // Подпись приглушённая, как в макете; у неактивной галочки цвет остаётся от CheckboxBase.
 .ReportMetaEditForm-SameAsTaxpayer {
-  min-height: 44px;
+  //  min-height: 41px;
 
   &:not(.CheckboxBase_disabled) {
     color: var(--neutral-600);
@@ -322,7 +350,7 @@ onBeforeUnmount(() => {
 
 .report-meta-collapse-enter-active,
 .report-meta-collapse-leave-active {
-  .ReportMetaEditForm-Content {
+  > .ReportMetaEditForm-Content {
     overflow: hidden;
   }
 }
@@ -391,6 +419,17 @@ onBeforeUnmount(() => {
   .ReportMetaEditForm_Fieldset {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .ReportMetaEditForm_Fieldset_footer {
+    display: block;
+    gap: 0;
+  }
+
+  .ReportMetaEditForm-SignatoryFields {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-top: 24px;
+  }
 }
 
 @media (width <= 850px) {
@@ -421,6 +460,12 @@ onBeforeUnmount(() => {
     display: flex;
     gap: 24px;
     flex-direction: column;
+  }
+
+  .ReportMetaEditForm_Fieldset_footer {
+    display: block;
+    gap: 0;
+    padding-bottom: 0;
   }
 }
 
