@@ -214,7 +214,7 @@ function toggleYear(year: number, value: boolean) {
     gap: 8px;
     align-items: flex-start;
     margin: 0;
-    color: var(--neutral-700);
+    color: var(--blue-400);
 
     &_warning {
       color: var(--orange-400);
