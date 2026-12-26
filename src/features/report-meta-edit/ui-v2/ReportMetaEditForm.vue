@@ -329,11 +329,8 @@ onBeforeUnmount(() => {
   padding: 24px 0 16px;
 }
 
-// Зона нажатия не меньше 41px по высоте (удобно пальцем); нажимается и подпись — CheckboxBase это <label>.
 // Подпись приглушённая, как в макете; у неактивной галочки цвет остаётся от CheckboxBase.
 .ReportMetaEditForm-SameAsTaxpayer {
-  //  min-height: 41px;
-
   &:not(.CheckboxBase_disabled) {
     color: var(--neutral-600);
   }
@@ -413,6 +410,12 @@ onBeforeUnmount(() => {
 .ReportMetaEditForm-CollapseToggle {
   grid-area: toggle;
   justify-self: end;
+}
+
+@media (any-pointer: coarse) {
+  .ReportMetaEditForm-SameAsTaxpayer {
+    min-height: 42px;
+  }
 }
 
 @media (width < 1024px) {
