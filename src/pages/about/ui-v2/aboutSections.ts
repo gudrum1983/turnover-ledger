@@ -83,6 +83,30 @@ export const ABOUT_SECTIONS: readonly AboutSectionData[] = [
     ],
   },
   {
+    id: 'team',
+    titleKey: 'ui.infoPage.teamTitle',
+    items: [
+      {
+        id: 'devText',
+        parts: [
+          { type: 'text', key: 'ui.infoPage.devText' },
+          { type: 'text', key: 'ui.infoPage.devName' },
+          { type: 'text', key: 'ui.infoPage.separator' },
+          { type: 'external', key: 'ui.infoPage.github', href: PEOPLE.developer.url },
+        ],
+      },
+      {
+        id: 'designText',
+        parts: [
+          { type: 'text', key: 'ui.infoPage.designText' },
+          { type: 'text', key: 'ui.infoPage.designerName' },
+          { type: 'text', key: 'ui.infoPage.separator' },
+          { type: 'external', key: 'ui.infoPage.behance', href: PEOPLE.designer.url },
+        ],
+      },
+    ],
+  },
+  {
     id: 'contact',
     titleKey: 'ui.infoPage.contactTitle',
     items: [

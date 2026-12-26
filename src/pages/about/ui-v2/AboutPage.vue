@@ -48,7 +48,7 @@ function backToApp() {
 
     <PaperBlock variant="info" class="AboutPage-Content">
       <template v-for="section in ABOUT_SECTIONS" :key="section.id">
-        <AboutStatsSection v-if="section.id === 'contact' && stats" :stats="stats" />
+        <AboutStatsSection v-if="section.id === 'team' && stats" :stats="stats" />
         <AboutSection :title="t(section.titleKey)" :show-logo="section.showLogo" :items="section.items" />
       </template>
     </PaperBlock>
